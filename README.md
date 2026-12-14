@@ -1,5 +1,26 @@
 # proven-fix
 
+[![proof](https://github.com/24na7igor/proven-fix/actions/workflows/proof.yml/badge.svg)](https://github.com/24na7igor/proven-fix/actions/workflows/proof.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-d97757)
+
+A Claude Code skill: every bug fix comes with a regression test that fails without it,
+and the test is checked by undoing the fix.
+
+![Rounding example: the new test fails with 2.02 instead of 2.03, passes after the fix, fails again when the fix is undone and passes once it is restored](docs/rounding-example.png)
+
+## Quick start
+
+```sh
+git clone https://github.com/24na7igor/proven-fix.git && cd proven-fix
+./example/proof.sh                                   # replay the check above, about a second
+mkdir -p ~/.claude/skills && cp -R skills/proven-fix ~/.claude/skills/
+```
+
+Then run `/proven-fix` in Claude Code in a project with changes to review.
+
+## Why
+
 **Undo just the fix. Does the new test fail for the same reason?**
 
 In the [rounding example](example/README.md), all 11 original tests pass even though the code rounds
